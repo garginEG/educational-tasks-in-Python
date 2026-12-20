@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Keyboard",
+        "price": 2500,
+        "quantity": 0
+    },
+    {
+        "name": "Headset",
+        "price": 1800,
+        "quantity": 4
+    }
+]

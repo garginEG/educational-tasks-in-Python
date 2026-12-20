@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Mouse",
+        "price": "1200",
+        "quantity": "10",
+        "total": 12000
+    },
+    {
+        "name": "Headset",
+        "price": "1800",
+        "quantity": "4",
+        "total": 7200
+    },
+    {
+        "name": "Monitor",
+        "price": "4500",
+        "quantity": "2",
+        "total": 9000
+    },
+    {
+        "name": "Mousepad",
+        "price": "500",
+        "quantity": "15",
+        "total": 7500
+    }
+]

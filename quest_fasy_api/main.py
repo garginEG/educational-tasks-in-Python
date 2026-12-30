@@ -1,4 +1,5 @@
-from fastapi import FastAPI 
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 
 users = [
@@ -22,11 +23,23 @@ def get_users():
 
 @app.get("/users/{user_id}")
 def get_user_id(user_id: int):
-    for user_id in users['id']:  
-        for user in users:
-            if user_id == user['id']:
-                return {user}
-            
-    return {"detail": "User not found"} 
+    for user in users:  
+        if  user_id == user['id']:
+            return user 
+    raise HTTPException(
+        status_code=404,
+        detail='User not found'
+    ) 
 
-    
+class UserCreate(BaseModel):
+    name: str
+    age: int
+
+@app.post('/users')
+def create_use(usercreate: UserCreate):
+    new_user = usercreate.model_dump()
+    ids = [user_all_id['id'] for user_all_id in users]
+    new_max_id = max(ids)+ 1
+    new_user['id'] = new_max_id
+    users.append(new_user)
+    return new_user
